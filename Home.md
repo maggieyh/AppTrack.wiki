@@ -290,15 +290,6 @@ _submitting to the App Store_
 
 [Back to top ^](#)
 ### Configuration
-* APP_Name: cleansolver-parse-yh
-* APP_ID: CleanSolver
-* MASTER_KEY: s00EeZiKo7MOckYXpmh/E4BDROlg6n+gWP78QpAk9wQ=
-* SERVER_URL: https://cleansolver-parse-yh.herokuapp.com/parse
-//DashBoard setting
-* USERNAME: yaohsiao
-* App Name (optional): parse-dashboard-yh
-* PASSWORD: QnajXYnFXvDv3MjX
-
 
 ####Reference
 * Conversion between String, NSString, NSData and [UInt8] array in Swift:
