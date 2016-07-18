@@ -50,6 +50,7 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
 * Reference App:
    * 潔客幫
    * Maids App
+
 [Back to top ^](#)
 
 ---
@@ -73,7 +74,7 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
           * Ask to Retrieve Email address, name, Photo, save into User object
       2. HourRate
       3. Phone verification:
-         * verify valid phone Number: https://numverify.com/documentation
+         * verify valid phone Number:https://numverify.com/documentation
       4. County in which CleaningPerson could provide his/her services
 
 * Log In:
@@ -83,7 +84,7 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
 
 * CustomerSide:
   * TabBarController(ONE, TWO, THREE):
-    * SearchByCountyViewController(Initial)(ONE):
+    * SearchViewController(Initial)(ONE):
       1. SearchByCountyView(1): send County to ResultListView
       2. ResultListView(2): ViewCell(Photo, Name, HourRate, Review), Request_Button
       3. CleaningPersonProfileView(3): Photo, Name, HourRate, Review, Request_Button, Introduction
@@ -106,7 +107,7 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
           * False: N/A, a backTo(4)BarButton
 
       3. ReviewView(6):
-        * BarTitle: Revi\ew CleaningPerson.Name
+        * BarTitle: Review CleaningPerson.Name
         * CancelBarButton
         * SubmitBarButton
         * View:
@@ -143,7 +144,13 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
             * Customer.Photo, .Name
             * StateOfRequest: switch(Authorized: Bool)
               -> True: "Contact \(Customer.name) to provide your service"
-              -> False: "\(Customer.name) sent a request for your contact!" + ReplyButton(tapped goto CustomerProfileView(13) )
+              -> False: "\(Customer.name) sent a request for your contact!" + ReplyButton(tapped goto CustomerProfileView(13) and AletAction to tell)
+
+            * button tapped:
+               StateOfRequest is true -> (13)
+               false -> alert to tell the cleanperson to respond
+
+
             * TapCell -> CustomerProfileView(13) sent with StateOfRequest
       * CustomerProfileView(13):
         * Customer.Name, .Photo
@@ -161,9 +168,9 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
   1. Customer sent a Request for contact info to CleaningPerson
   2. CleaningPerson.RequestViewController received Request, push notification
   3.
-* Demand:
-  * Search screen(Initial)
-* Supply:
+
+
+
 
 #### Data models
 * [list all Parse data models your app will need]
@@ -205,19 +212,73 @@ Supply: Anyone wants to be a part-time cleaning person , say: students
 ### MVP Milestones
 [The overall milestones of first usable build, core features, and polish are just suggestions, plan to finish earlier if possible. The last 20% of work tends to take about as much time as the first 80% so do not slack off on your milestones!]
 
-#### Week 1
+#### Core Feature
+* Registration of Cleaning Person/ Customer through Facebook
+* Search Function for Customer
+* Request Send
+* Request Respond
+
+**** NSTimer!!!
+
+#### Week 1  7/10
 _planing your app_
-* [goals for the week]
+* name： 979要清洁，7966清潔溜溜
+* Data model: User class, Request class, Roles class ??
+  * User Class: userType
+
+  var post = myComment["parent"] as PFObject
+post.fetchIfNeededInBackgroundWithBlock {
+ (post: PFObject?, error: NSError?) -> Void in
+ let title = post?["title"] as? NSString
+ // do something with your title variable
+}
+
+*  the request button on customer-result-view should be gone when the request already made
+* Search Function for Customer:
+    * SearchByCountyViewController's tableview only
+* Request sending function ( tap then initiate an instance of Request class, add new cell in to next item)
+* CleaningPerson Request View Controller's Request Table View
 
 #### Week 2
 _finishing a usable build_
-* [goals for the week, should be finishing a usable app]
+* Requst flow:
+ * Respond
+ * CustomerRequestViewController's tableView and DetailView
+* Registration and LogIn with Facebook
 
+
+
+
+
+* Cleaning Person profile setting up
+* register
+* Log In
+pfloginviewcontroller!!!!
+* spinner for sign up 
+
+
+* OPTIMIZATION
+* Cusotmer edit file ?
+* DESIGN
+
+* Settings such as tutorials?, flagged content, log out
+* push notification
+* initiation feature for cleanPerson
+* 
+* Message service
+
+
+* testing:
+ * clean person search for potential customer and give contact initiatively
+ * after reply the request, go to customer profile detail view
+ * 
 #### Week 3
-* [goals for the week]
+* SearchByCountyViewContoller's DetailView(profile of cleaning person viewing)
+* Cleaning Person Profile view Controller and edit
 
 #### Week 4
 * [goals for the week, should be finishing all core features]
+* design
 
 #### Week 5
 _starting the polish_
@@ -228,3 +289,61 @@ _submitting to the App Store_
 * [goals for the week, should be finishing the polish -- demo day on Saturday!]
 
 [Back to top ^](#)
+### Configuration
+* APP_Name: cleansolver-parse-yh
+* APP_ID: CleanSolver
+* MASTER_KEY: s00EeZiKo7MOckYXpmh/E4BDROlg6n+gWP78QpAk9wQ=
+* SERVER_URL: https://cleansolver-parse-yh.herokuapp.com/parse
+//DashBoard setting
+* USERNAME: yaohsiao
+* App Name (optional): parse-dashboard-yh
+* PASSWORD: QnajXYnFXvDv3MjX
+
+
+####Reference
+* Conversion between String, NSString, NSData and [UInt8] array in Swift:
+http://studyswift.blogspot.sg/2016/02/conversion-between-string-nsstring.html
+* Picker View, gesture:
+http://www.appcoda.com/ios-gesture-recognizers/
+* Options Menu:
+https://github.com/HighBay/OptionsMenu
+* Push Notification:
+https://www.raywenderlich.com/123862/push-notifications-tutorial
+* Message service api:
+http://quickblox.com/#connect-app
+* retrieve PFQuery:
+http://stackoverflow.com/questions/30608871/retrieving-custom-parse-user-variables
+
+* segue:
+  * If your segue exists in the storyboard with a segue identifier between your two views, you can just call it programmatically using:
+    performSegueWithIdentifier("mySegueID", sender: nil)
+  You could also do:
+    presentViewController(nextViewController, animated: true, completion: nil)
+  Or if you are in a Navigation controller:
+    self.navigationController?.pushViewController(nextViewController, animated: true)
+  *
+
+
+* UITableViewDelegate and DataSource:
+http://shrikar.com/uitableview-delegate-and-datasource-in-swift/
+* http://stackoverflow.com/questions/18880341/why-is-there-extra-padding-at-the-top-of-my-uitableview-with-style-uitableviewst
+
+* pickerView
+https://makeapppie.com/tag/uipickerview-in-swift/
+
+* Desgin ios-gesture-recognizers
+https://designcode.io/
+Adaptive design
+* http://designmodo.github.io/Flat-UI/#
+flatUIKit coacopods
+* PHONE verification
+https://get.digits.com/
+* Facebook login
+https://developers.facebook.com/docs/facebook-login/permissions
+https://developers.facebook.com/docs/reference/ios/current/class/FBSDKGraphRequest/
+
+* slide down menu: http://www.appcoda.com/slide-down-menu-swift/
+
+* animation UIKit
+https://www.youtube.com/watch?v=Zts_vU1dn-I
+* 
